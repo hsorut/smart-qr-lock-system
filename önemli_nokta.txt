@@ -1,0 +1,34 @@
+Proje: QR Kod ile Kapı Açma Sistemi
+
+
+---
+1. KRİTİK NOKTA: SERVO MOTOR GÜCÜ (HARİCİ BESLEME)
+---
+BAŞARISIZLIĞIN 1 NUMARALI SEBEBİDİR.
+Servo motorlar, Pi'nin GPIO pinlerinden veya 5V pininden GÜVENLE çalıştırılamaz[cite: 26].
+Mutlaka HARİCİ bir 5V güç kaynağı (adaptör, pil paketi vb.) kullanın[cite: 27].
+* Servo Kırmızı (VCC) -> Harici Güç (+) [cite: 28]
+* Servo Siyah/Kahverengi (GND) -> Harici Güç (-) [cite: 28]
+
+---
+2. KRİTİK NOKTA: ORTAK TOPRAK (COMMON GROUND)
+---
+BAŞARISIZLIĞIN 2 NUMARALI SEBEBİDİR.
+Harici güç kaynağı kullansanız bile, Raspberry Pi'nin servo motorun sinyalini "anlaması" için toprak hatlarının birleşik olması gerekir[cite: 29].
+* Harici Güç Kaynağının (-) ucundan, Pi'nin GND pinlerinden birine EK BİR KABLO çekin[cite: 30].
+* Bu yapılmazsa servo sinyali almaz ve çalışmaz[cite: 31].
+
+---
+3. KRİTİK NOKTA: KAMERA AYARLARI
+---
+(Hareket sensörü projesiyle aynı)
+* FİZİKSEL BAĞLANTI: Pi kapalıyken kamera kablosunun tam oturduğundan emin olun.
+* YAZILIMSAL ETKİNLEŞTİRME: `sudo raspi-config` -> `Interface Options` -> `Camera` -> "Enable" yapın ve Pi'yi yeniden başlatın[cite: 32].
+* KOD İÇİ AYAR: `KAMERA_INDEKSI = 0` çalışmazsa `-1` veya `1` deneyin[cite: 33].
+
+---
+4. KRİTİK NOKTA: QR KOD EŞLEŞMESİ
+---
+* `kapi_kilidi.py` dosyasındaki `DOGRU_KOD = "IEEE_DEU_SPS_GIRIS"` metni ile
+* Oluşturduğunuz QR kodun içindeki metin BİREBİR AYNI olmalıdır.
+* Büyük/küçük harf, boşluk vb. duyarlıdır[cite: 35].
